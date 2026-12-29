@@ -176,6 +176,14 @@
   const submitEmailBtn = $('[data-submit-email]');
   const submitLabel = $('[data-submit-label]');
   const fallbackMail = $('[data-fallback-mail]');
+  const servicePicker = $('[data-hire-services]', form);
+  const serviceCount = $('[data-service-count]', form);
+  const selectedServices = () => $$('input[name="services"]:checked', form);
+  const updateServiceCount = () => {
+    const count = selectedServices().length;
+    serviceCount.textContent = count ? `${count} selected` : 'Select services';
+  };
+  servicePicker.addEventListener('change', updateServiceCount);
   let lastMailto = '';
 
   const say = (msg, error) => {
@@ -203,11 +211,16 @@
     e.preventDefault();
     showFormView();
     preselectService(b.dataset.hire);
+    updateServiceCount();
     if (!hire.open) hire.showModal();
   }));
   $('[data-close-hire]').onclick = () => hire.close();
+  const closeX = $('[data-close-x]');
+  if (closeX) closeX.onclick = () => hire.close();
   $('[data-reset-hire]').onclick = () => {
     form.reset();
+    servicePicker.open = false;
+    updateServiceCount();
     showFormView();
     form.elements.name.focus();
   };
@@ -215,7 +228,8 @@
     if (lastMailto) location.href = lastMailto;
   };
   $$('dialog').forEach(d => {
-    $('.x', d).onclick = () => d.close();
+    const x = $('.x', d);
+    if (x) x.onclick = () => d.close();
     d.addEventListener('mousedown', e => { if (e.target === d) d.close(); });
   });
 
@@ -225,13 +239,11 @@
 
     const nameEl = form.elements.name;
     const emailEl = form.elements.email;
-    const phoneEl = form.elements.phone;
     const msgEl = form.elements.message;
     const name = nameEl.value.trim();
     const email = emailEl.value.trim();
-    const phone = phoneEl.value.trim();
     const message = msgEl.value.trim();
-    const selected = $$('input[name="services"]:checked', form).map(cb => cb.value);
+    const selected = selectedServices().map(cb => cb.value);
 
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
     nameEl.classList.toggle('invalid', !name);
@@ -240,32 +252,35 @@
 
     if (!name) { nameEl.focus(); return say('Please enter your name.', true); }
     if (!emailOk) { emailEl.focus(); return say('Please enter a valid email address.', true); }
-    if (!selected.length) return say('Please select at least one service above.', true);
-    if (!message) { msgEl.focus(); return say('Please write a few lines about your project.', true); }
+    if (!selected.length) {
+      servicePicker.open = true;
+      $('summary', servicePicker).focus();
+      return say('Please select at least one service.', true);
+    }
+    if (!message) { msgEl.focus(); return say('Please write a short message.', true); }
 
     const servicesText = selected.join(', ');
-    const fullBody = `Hello ${S.name},\n\nServices: ${servicesText}\n\n${message}\n\nName: ${name}\nEmail: ${email}${phone ? `\nPhone/WhatsApp: ${phone}` : ''}`;
+    const fullBody = `Hello ${S.name},\n\nServices: ${servicesText}\n\n${message}\n\nName: ${name}\nEmail: ${email}`;
     const subject = `New Project Inquiry: ${servicesText} (${name})`;
     const via = e.submitter ? e.submitter.value : 'email';
 
     if (via === 'whatsapp') {
       if (!S.whatsapp) return say('WhatsApp is not set up on this site yet.', true);
       window.open(`https://wa.me/${S.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(fullBody)}`, '_blank', 'noopener');
-      return say('Opening WhatsApp with your selected services. Press send there to finish.');
+      return say('Opening WhatsApp. Press send to finish.');
     }
 
     if (!S.email) return say('Email is not set up on this site yet.', true);
     lastMailto = `mailto:${S.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullBody)}`;
 
-    /* FormSubmit requires http/https origin; gracefully offer mailto fallback on file:// */
     if (location.protocol === 'file:') {
       fallbackMail.hidden = false;
-      return say('Direct email sending works on http/https. Click below to open your email app.', true);
+      return say('Direct email works on http/https. Click below to use your email app.', true);
     }
 
     submitEmailBtn.disabled = true;
     submitLabel.textContent = 'Sending...';
-    say('Sending your message...', false);
+    say('Sending...', false);
 
     try {
       const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(S.email)}`, {
@@ -278,7 +293,6 @@
           _captcha: 'false',
           Name: name,
           Email: email,
-          Phone: phone || 'Not provided',
           Services: servicesText,
           Message: message
         })
@@ -293,7 +307,7 @@
       hireSuccess.hidden = false;
     } catch (err) {
       fallbackMail.hidden = false;
-      say(err.message || 'Message could not be sent right now. Please try email app or WhatsApp.', true);
+      say(err.message || 'Failed to send. Try email app or WhatsApp.', true);
     } finally {
       submitEmailBtn.disabled = false;
       submitLabel.textContent = 'Send Message';

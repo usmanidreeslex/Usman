@@ -10,7 +10,7 @@ window.SITE = {
   character: "",
 
   email: "Usmanidrees47@gmail.com",
-  whatsapp: "923211392087",
+  whatsapp: "923211492087",
   location: "Pakistan",
 
   // Khali link: icon halka nazar aata hai jab tak koi ek link add na ho
@@ -39,11 +39,11 @@ window.SITE = {
      video: sirf video projects ke liye, file ka path ya YouTube link
      sample: asli kaam daalein to is line ko hata dein */
   projects: [
-    { type: "video",  title: "Action!",      tag: "Reel edit",         image: "images/reel.svg",   video: "", sample: true },
-    { type: "design", title: "Brew House",   tag: "Brand identity",    image: "images/brand.svg",  sample: true },
-    { type: "design", title: "Lost Signal",  tag: "Poster design",     image: "images/poster.svg", sample: true },
-    { type: "video",  title: "Good Vibes",   tag: "Music video",       image: "images/music.svg",  video: "", sample: true },
-    { type: "design", title: "7 Days",       tag: "YouTube thumbnail", image: "images/thumb.svg",  sample: true },
-    { type: "design", title: "New Drop",     tag: "Social post",       image: "images/social.svg", sample: true }
+    { type: "video",  title: "Action!",      tag: "Reel edit",         image: "images/art/reel.svg",   video: "", sample: true },
+    { type: "design", title: "Brew House",   tag: "Brand identity",    image: "images/art/brand.svg",  sample: true },
+    { type: "design", title: "Lost Signal",  tag: "Poster design",     image: "images/art/poster.svg", sample: true },
+    { type: "video",  title: "Good Vibes",   tag: "Music video",       image: "images/art/music.svg",  video: "", sample: true },
+    { type: "design", title: "7 Days",       tag: "YouTube thumbnail", image: "images/art/thumb.svg",  sample: true },
+    { type: "design", title: "New Drop",     tag: "Social post",       image: "images/art/social.svg", sample: true }
   ]
 };
