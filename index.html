@@ -12,8 +12,29 @@
   <link rel="icon" href="images/character.png">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/loader.css">
+  <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('is-loading')</script>
+  <noscript><style>.site-loader{display:none!important}</style></noscript>
 </head>
 <body>
+  <div class="site-loader" id="site-loader" role="status" aria-live="polite" aria-label="Loading portfolio">
+    <div class="loader-inner">
+      <svg class="loader-emblem" viewBox="0 0 84 84" aria-hidden="true">
+        <circle class="em-ring" cx="42" cy="42" r="36"/>
+        <circle class="em-disc" cx="42" cy="42" r="24"/>
+        <path class="em-play" d="M36 30v24l20-12z"/>
+      </svg>
+      <div class="loader-word" data-loader-name aria-hidden="true">Usman<span class="ld-dot">.</span></div>
+      <div class="loader-meta">
+        <div class="loader-track"><span class="loader-fill" data-loader-fill></span></div>
+        <div class="loader-row">
+          <span>Design • Video</span>
+          <span class="loader-pct" data-loader-pct>0%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <a class="skip" href="#main">Skip to content</a>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -42,15 +63,21 @@
     <div class="wrap top-row">
       <a class="logo" href="#home"><span data-name>Usman</span>.</a>
       <nav id="nav" aria-label="Main">
+        <div class="nav-head" aria-hidden="true"><span data-name>Usman</span><b>.</b></div>
         <a href="#home">Home</a>
         <a href="#work">Projects</a>
         <a href="#services">Services</a>
         <a href="#about">About</a>
         <a href="#contact" data-hire="">Contact</a>
+        <div class="nav-foot">
+          <button type="button" class="btn lime nav-cta" data-hire="">Start a project</button>
+          <p>Graphic Design • Video Editing</p>
+        </div>
       </nav>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span></button>
     </div>
   </header>
+  <div class="nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
 
   <main id="main">
     <section class="hero" id="home">
@@ -85,7 +112,6 @@
           <svg class="doodle d4" aria-hidden="true"><use href="#d-bolt"/></svg>
         </div>
       </div>
-      <a class="scroll" href="#showreel"><span class="lot mouse" data-lottie="mouse" aria-hidden="true"><i></i></span>Scroll Down</a>
     </section>
 
     <div class="ribbon" aria-hidden="true"><div class="track" data-ribbon></div></div>
@@ -98,7 +124,7 @@
           <button type="button" class="more" data-watch>Watch Now <i><svg><use href="#i-play"/></svg></i></button>
         </div>
         <button type="button" class="reel-frame" data-watch data-reel aria-label="Play showreel">
-          <img data-poster src="images/art/showreel.svg" alt="">
+          <img data-poster src="images/showreel.svg" alt="">
           <span class="lot pulse" data-lottie="pulse" aria-hidden="true"></span>
           <span class="play"><svg aria-hidden="true"><use href="#i-play"/></svg></span>
         </button>
@@ -275,6 +301,7 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie_light.min.js"></script>
   <script src="js/content.js"></script>
+  <script src="js/loader.js"></script>
   <script src="js/animations.js"></script>
   <script src="js/icons.js"></script>
   <script src="js/main.js"></script>

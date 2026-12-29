@@ -17,7 +17,7 @@
     /* the app's own icon, taken from the DaVinci Resolve installed on this computer */
     'DaVinci Resolve': {
       glow: '#6ec8ff', use: 'Editing and colour',
-      svg: '<svg viewBox="0 0 64 64" aria-hidden="true"><image href="images/icons/davinci-resolve.png" x="-6.9" y="-6.9" width="77.8" height="77.8"/></svg>'
+      svg: '<svg viewBox="0 0 64 64" aria-hidden="true"><image href="images/davinci-resolve.png" x="-6.9" y="-6.9" width="77.8" height="77.8"/></svg>'
     },
     'CapCut': {
       glow: '#ffffff', use: 'Short videos',

@@ -300,12 +300,20 @@
     }
   };
 
-  /* menu */
-  const menuBtn = $('.menu-btn'), nav = $('#nav');
-  const setMenu = open => { nav.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); };
+  /* mobile side-slide drawer menu */
+  const menuBtn = $('.menu-btn'), nav = $('#nav'), backdrop = $('[data-nav-backdrop]');
+  const setMenu = open => {
+    nav.classList.toggle('open', open);
+    if (backdrop) backdrop.classList.toggle('open', open);
+    document.documentElement.classList.toggle('menu-open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
   menuBtn.onclick = () => setMenu(!nav.classList.contains('open'));
-  nav.onclick = e => { if (e.target.closest('a')) setMenu(false); };
+  if (backdrop) backdrop.onclick = () => setMenu(false);
+  nav.onclick = e => { if (e.target.closest('a, .nav-cta')) setMenu(false); };
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  addEventListener('resize', () => { if (innerWidth > 940 && nav.classList.contains('open')) setMenu(false); });
 
   /* header background and current section */
   const links = $$('a', nav);

@@ -1,0 +1,180 @@
+/* Flat solid animated site loader (zero gradients, matches :root palette) */
+html.is-loading,
+html.is-loading body {
+  overflow: hidden;
+}
+
+/* Wait for the loader curtain to lift before playing the hero opening sequence */
+html.is-loading .hero .hello,
+html.is-loading .hero .name span,
+html.is-loading .hero .does,
+html.is-loading .hero .roles,
+html.is-loading .hero .actions,
+html.is-loading .hero-art::before,
+html.is-loading .hero .portrait,
+html.is-loading .hero .bubble,
+html.is-loading .hero .clapper,
+html.is-loading .hero .splash {
+  animation-play-state: paused;
+}
+
+.site-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--text);
+  padding: 24px;
+  transition: transform 0.65s cubic-bezier(0.76, 0, 0.24, 1), visibility 0.65s;
+}
+
+.site-loader.is-leaving {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.site-loader.is-done {
+  visibility: hidden;
+  display: none;
+}
+
+/* Solid coral edge bar trailing along the bottom of the rising curtain */
+.site-loader::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: var(--primary);
+}
+
+.loader-inner {
+  width: min(320px, 100%);
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+/* Playful 3-piece SVG emblem (design + video shapes) */
+.loader-emblem {
+  width: 84px;
+  height: 84px;
+  overflow: visible;
+}
+
+.loader-emblem .em-disc {
+  fill: var(--primary);
+  transform-origin: 42px 42px;
+  animation: ld-pulse 1.2s ease-in-out infinite;
+}
+
+.loader-emblem .em-ring {
+  fill: none;
+  stroke: var(--cool);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 56 170;
+  transform-origin: 42px 42px;
+  animation: ld-spin 1.15s linear infinite;
+}
+
+.loader-emblem .em-play {
+  fill: var(--accent);
+  transform-origin: 42px 42px;
+  animation: ld-pop 1.2s ease-in-out infinite;
+}
+
+.loader-word {
+  font-family: var(--display);
+  font-size: clamp(44px, 11vw, 56px);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.loader-word span {
+  display: inline-block;
+  animation: ld-wave 0.9s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+.loader-word .ld-dot {
+  color: var(--accent);
+}
+
+.loader-meta {
+  width: 100%;
+  display: grid;
+  gap: 10px;
+}
+
+.loader-track {
+  width: 100%;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  overflow: hidden;
+}
+
+.loader-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 99px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.12s linear;
+}
+
+.loader-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--soft);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.loader-pct {
+  font-family: var(--display);
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes ld-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ld-pulse {
+  0%, 100% { transform: scale(0.92); }
+  50% { transform: scale(1); }
+}
+
+@keyframes ld-pop {
+  0%, 100% { transform: scale(0.94); }
+  50% { transform: scale(1.06); }
+}
+
+@keyframes ld-wave {
+  0%, 60%, 100% { transform: translateY(0); color: var(--text); }
+  30% { transform: translateY(-9px); color: var(--accent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-loader {
+    display: none !important;
+  }
+}
