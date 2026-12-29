@@ -230,7 +230,14 @@
   $$('dialog').forEach(d => {
     const x = $('.x', d);
     if (x) x.onclick = () => d.close();
-    d.addEventListener('mousedown', e => { if (e.target === d) d.close(); });
+    d.addEventListener('mousedown', e => {
+      if (e.target !== d || e.button !== 0) return;
+      // Native scrollbar presses can also target the dialog itself.
+      const bounds = d.getBoundingClientRect();
+      const inside = e.clientX >= bounds.left && e.clientX <= bounds.right
+        && e.clientY >= bounds.top && e.clientY <= bounds.bottom;
+      if (!inside) d.close();
+    });
   });
 
   form.onsubmit = async e => {
